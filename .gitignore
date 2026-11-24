@@ -6,9 +6,15 @@ __v0_jsx-dev-runtime.ts
 .v0-trash/
 .vercel/
 
-# Environment variables
-.env*.local
+# Environment variables and machine-local credentials
 .env
+.env.*
+/.neon
+/.npmrc.local
+/.claude/settings.local.json
+/.codex/
+/credentials/
+/secrets/
 # Common ignores
 node_modules
 .next/
@@ -33,3 +39,4 @@ node_modules
 # Local copies of client documents and generated test exports
 /resources-private/
 /generated-reports/
+migrations/
