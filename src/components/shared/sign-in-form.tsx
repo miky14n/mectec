@@ -13,6 +13,10 @@ export function SignInForm() {
   const [pending, setPending] = useState(false);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!window.isSecureContext) {
+      setError("Para ingresar desde otro dispositivo, abre la aplicación mediante HTTPS. En esta computadora puedes usar localhost.");
+      return;
+    }
     const form = new FormData(event.currentTarget);
     setError("");
     setPending(true);

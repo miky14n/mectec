@@ -1,0 +1,46 @@
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
+.netlify/
+
+# Environment variables and machine-local credentials
+.env
+.env.*
+/.neon
+/.npmrc.local
+/.claude/settings.local.json
+/.codex/
+/credentials/
+/secrets/
+/certificates/
+# Common ignores
+node_modules
+.next/
+.DS_Store
+
+# Local AI/developer workspace and disposable verification artifacts
+/.local/
+/tmp/
+/test-results/
+/playwright-report/
+/coverage/
+/screenshots/
+/traces/
+
+# Generated logs and local database files
+*.log
+*.sqlite
+*.sqlite3
+*.db
+/tsconfig.tsbuildinfo
+
+# Local copies of client documents and generated test exports
+/resources-private/
+/generated-reports/
+tests/
+migrations/
+AGENTS.md

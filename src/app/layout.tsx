@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { SITE } from "@/config/site";
 import { ServiceWorkerRegister } from "@/components/shared/service-worker-register";
 import "./globals.css";
@@ -93,6 +94,7 @@ export default function RootLayout({
       }
     >
       <body className="bg-background text-foreground antialiased">
+        {process.env.NODE_ENV === "development" && <Script src="/crypto-compat.js" strategy="beforeInteractive" />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

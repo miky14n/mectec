@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BarChart3, CarFront, ClipboardList, FileText, History, QrCode, Search, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, BarChart3, CarFront, ClipboardList, FileText, History, Search, ShieldCheck, Wrench } from "lucide-react";
 import { PwaInstallButton } from "@/components/shared/pwa-install-button";
 import { SignOutButton } from "@/components/shared/sign-out-button";
 import { WorkshopActivityChart } from "@/components/shared/workshop-activity-chart";
@@ -20,7 +20,6 @@ const actions = [
 const upcoming = [
   { title: "Vehículos e historial", description: "Consulta los vehículos, sus fichas y servicios por placa.", icon: CarFront },
   { title: "Seguimiento del taller", description: "Revisa el avance de los vehículos desde su ingreso hasta la entrega.", icon: Wrench },
-  { title: "Código QR", description: "Accede a la ficha técnica pública y al código de cada vehículo.", icon: QrCode },
 ];
 
 export default async function SystemPage() {

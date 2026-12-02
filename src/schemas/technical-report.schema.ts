@@ -9,13 +9,13 @@ export const serviceDetailsSchema = z.object({
   requestDate: optionalText(10),
   serviceDate: z.string().min(1, "La fecha de atención es obligatoria"),
   servicePlace: z.string().trim().min(2, "Indica el lugar de atención").max(120),
-  technician: z.string().trim().min(3, "Indica el mecánico responsable").max(150),
+  technician: z.string().trim().min(1, "Indica el mecánico responsable").max(150),
   serviceDescription: z
     .string()
     .trim()
     .min(3, "Describe el servicio realizado")
     .max(500),
-  customerName: z.string().trim().min(3, "Indica el nombre del cliente").max(150),
+  customerName: z.string().trim().min(1, "Indica el nombre del cliente").max(150),
   contact: optionalText(30),
   plate: z
     .string()
@@ -66,7 +66,7 @@ export const reportAttachmentSchema = z.object({
 
 export const technicalReportSchema = z.object({
   service: serviceDetailsSchema,
-  symptoms: z.array(reportedSymptomSchema).min(1, "Registra al menos un síntoma"),
+  symptoms: z.array(reportedSymptomSchema).max(50),
   findings: z.array(serviceFindingSchema).min(1, "Registra al menos un trabajo o falla"),
   systemAnalyses: z.record(z.string(), z.string().max(10000)),
   legacyAnalysis: z.string().max(10000).optional(),

@@ -3,6 +3,7 @@ import { createAuthClient } from "@neon/auth/next";
 import { auth } from "@/server/auth";
 import { canManage, getWorkshopAccess } from "@/server/access";
 import { database } from "@/server/database";
+import { isSameOriginJsonRequest } from "@/lib/request-security";
 
 // El SDK de servidor expone los métodos admin, aunque su tipo actual los declara unknown.
 const admin = auth.admin as ReturnType<typeof createAuthClient>["admin"];
@@ -17,10 +18,6 @@ async function manager() {
 }
 const denied = () => Response.json({ error: "Sin permisos" }, { status: 403 });
 const failure = (message: string, status = 400) => Response.json({ error: message }, { status });
-function validMutation(request: Request) {
-  return request.headers.get("origin") === new URL(request.url).origin &&
-    request.headers.get("content-type")?.split(";")[0].trim() === "application/json";
-}
 
 export async function GET() {
   if (!await manager()) return denied();
@@ -37,7 +34,7 @@ export async function GET() {
 
 export async function POST(request: Request) {
   if (!await manager()) return denied();
-  if (!validMutation(request)) return denied();
+  if (!isSameOriginJsonRequest(request)) return denied();
   const input = createSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) return failure("Revisa los datos del usuario.");
   const { name, email, password, role } = input.data;
@@ -61,7 +58,7 @@ export async function POST(request: Request) {
 export async function PATCH(request: Request) {
   const actor = await manager();
   if (!actor) return denied();
-  if (!validMutation(request)) return denied();
+  if (!isSameOriginJsonRequest(request)) return denied();
   const input = editSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) return failure("Revisa los datos del usuario.");
   const { id, name, role } = input.data;
@@ -87,7 +84,7 @@ export async function PATCH(request: Request) {
 export async function DELETE(request: Request) {
   const actor = await manager();
   if (!actor) return denied();
-  if (!validMutation(request)) return denied();
+  if (!isSameOriginJsonRequest(request)) return denied();
   const input = idSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) return failure("Usuario inválido.");
   const sql = database();
@@ -104,7 +101,7 @@ export async function DELETE(request: Request) {
 
 export async function PUT(request: Request) {
   const actor = await manager();
-  if (!actor || !validMutation(request)) return denied();
+  if (!actor || !isSameOriginJsonRequest(request)) return denied();
   const input = idSchema.safeParse(await request.json().catch(() => null));
   if (!input.success) return failure("Usuario inválido.");
   const sql = database();

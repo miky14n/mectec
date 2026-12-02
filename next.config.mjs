@@ -7,6 +7,10 @@ const localDevelopmentAddresses = Object.values(networkInterfaces())
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  serverExternalPackages: ["pdfkit"],
+  async headers() {
+    return [{ source: "/vehiculo", headers: [{ key: "Cache-Control", value: "no-store, max-age=0" }] }];
+  },
   allowedDevOrigins: [
     ...localDevelopmentAddresses,
     ...(process.env.NEXT_DEV_ALLOWED_ORIGINS ?? "")
