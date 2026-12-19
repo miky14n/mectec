@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import { SITE } from "@/config/site";
 import { ServiceWorkerRegister } from "@/components/shared/service-worker-register";
+import { PwaNavigationGuard } from "@/components/shared/pwa-navigation-guard";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"] });
@@ -99,7 +100,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <PwaNavigationGuard>{children}</PwaNavigationGuard>
         <ServiceWorkerRegister />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
