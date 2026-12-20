@@ -63,7 +63,7 @@ export function PwaInstallButton() {
         <span className="hidden sm:inline">{installPrompt ? "Instalar app" : "Cómo instalar"}</span>
       </Button>
       {iosDevice && showIosHelp && (
-        <div className="absolute right-0 top-full z-40 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-xl">
+        <div className="fixed inset-x-3 top-20 z-40 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-64">
           <p className="font-bold text-slate-950">Instalar en iPhone o iPad</p>
           <p className="mt-2 leading-5">En Safari, toca Compartir y luego “Añadir a pantalla de inicio”.</p>
         </div>

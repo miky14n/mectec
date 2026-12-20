@@ -64,7 +64,6 @@ export const HOME_BLINDGUARD = {
   title: "BlindGuard · Garantía Extendida Automotriz",
   description:
     "Un escudo que extiende la protección de los sistemas de tu vehículo más allá de la garantía original del fabricante o concesionaria, cubriendo elementos mecánicos, eléctricos y electrónicos. Devuelve la garantía de fábrica que un vehículo pierde al acumular kilometraje o pasar de los años.",
-  ranges: ["D", "C", "B", "A", "S"],
   primaryAction: "Conocer BlindGuard",
   secondaryAction: "Consultar por WhatsApp",
   whatsappMessage: "Hola, quiero información sobre BlindGuard",

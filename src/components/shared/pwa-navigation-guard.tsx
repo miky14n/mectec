@@ -2,9 +2,14 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { PublicNavbar } from "@/components/shared/public-navbar";
+
+function isSystemPath(pathname: string) {
+  return pathname === "/sistema" || pathname.startsWith("/sistema/");
+}
 
 function isWorkshopPath(pathname: string) {
-  return pathname === "/sistema" || pathname.startsWith("/sistema/") ||
+  return isSystemPath(pathname) ||
     pathname === "/ingresar" || pathname === "/recuperar-contrasena" ||
     pathname === "/sin-conexion";
 }
@@ -29,5 +34,13 @@ export function PwaNavigationGuard({ children }: { children: React.ReactNode }) 
     if (blocked) router.replace("/sistema");
   }, [blocked, router]);
 
-  return blocked ? null : children;
+  if (blocked) return null;
+
+  const showPublicNavbar = !standalone && pathname !== "/mectec" && !isSystemPath(pathname);
+  return (
+    <>
+      {showPublicNavbar && <PublicNavbar pathname={pathname} />}
+      {children}
+    </>
+  );
 }

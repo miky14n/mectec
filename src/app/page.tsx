@@ -4,11 +4,11 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowRight,
+  CalendarDays,
   CheckCircle2,
   Clock3,
   List,
   MapPin,
-  Menu,
   MessageCircle,
   PackageSearch,
   Phone,
@@ -21,7 +21,7 @@ import {
   BlindGuardEmblem,
   RangeInsignia,
 } from "@/components/blindguard/blindguard-insignias";
-import { RANGE_STYLES } from "@/components/blindguard/data";
+import { BLINDGUARD_RANGES, RANGE_STYLES } from "@/components/blindguard/data";
 import { SITE, whatsappLink } from "@/config/site";
 import {
   HOME_BLINDGUARD,
@@ -35,14 +35,6 @@ import {
 } from "@/config/homepage";
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10";
-const rangeColorKey = {
-  D: "silver",
-  C: "blue",
-  B: "amber",
-  A: "green",
-  S: "red",
-} as const;
-
 const title = `${SITE.name} | Cochabamba`;
 const description =
   "Planes de mantenimiento, venta de lubricantes y servicios mecánicos en Cochabamba, Bolivia. Taller mecánico, BlindGuard y catálogo digital de repuestos.";
@@ -65,95 +57,6 @@ export default function Home() {
   return (
     <>
       {/* HEADER DE ALTA GAMA */}
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#060E1A]/85 backdrop-blur-2xl">
-        <div
-          className={`${container} flex h-20 items-center justify-between gap-4`}
-        >
-          <Link
-            href="/"
-            aria-label="Brun Grupo Motriz, inicio"
-            className="group flex items-center gap-3"
-          >
-            <div className="relative flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 via-blue-600/10 to-transparent border border-sky-400/30 shadow-inner group-hover:border-sky-400 transition-all">
-              <Image
-                src="/brun-pwa-icon.svg"
-                width={32}
-                height={32}
-                alt=""
-                priority
-                className="size-7 rounded-xl"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-base font-black tracking-tight text-white group-hover:text-sky-300 transition-colors">
-                {SITE.name}
-              </span>
-              <span className="text-[10px] font-mono font-bold tracking-widest text-sky-400 uppercase">
-                Cochabamba
-              </span>
-            </div>
-          </Link>
-
-          <nav
-            aria-label="Navegación principal"
-            className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.02] p-1.5 lg:flex backdrop-blur-md"
-          >
-            {HOME_NAVIGATION.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-300 transition-all hover:bg-white/10 hover:text-white"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-3">
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 px-5 text-xs font-bold text-slate-950 shadow-lg shadow-sky-500/25 transition-all hover:brightness-110 active:scale-95"
-            >
-              <MessageCircle aria-hidden="true" className="size-4" />
-              <span>Agendar Cita</span>
-            </a>
-
-            <details className="group relative lg:hidden">
-              <summary
-                aria-label={HOME_COPY.menuOpen}
-                className="grid size-11 cursor-pointer list-none place-items-center rounded-xl border border-white/15 bg-white/[0.04] text-white [&::-webkit-details-marker]:hidden"
-              >
-                <Menu aria-hidden="true" className="size-5 group-open:hidden" />
-                <span
-                  className="hidden text-xl font-bold leading-none group-open:inline"
-                  aria-hidden="true"
-                >
-                  ×
-                </span>
-              </summary>
-              <nav
-                aria-label="Navegación móvil"
-                className="absolute right-0 top-14 z-50 w-64 rounded-2xl border border-white/15 bg-[#0D1627]/95 p-3 shadow-2xl backdrop-blur-2xl"
-              >
-                <div className="flex flex-col gap-1">
-                  {HOME_NAVIGATION.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="rounded-xl px-4 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </nav>
-            </details>
-          </div>
-        </div>
-      </header>
-
       <main className="overflow-hidden">
         {/* HERO REEQUILIBRADO CON NAVEGACIÓN DIRECTA A LOS 3 SERVICIOS */}
         <section
@@ -205,10 +108,17 @@ export default function Home() {
                 {HOME_BRAND_LINE}
               </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <div className="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link
+                  href="/agendar-cita"
+                  className="inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-sky-400 px-7 text-base font-bold text-slate-950 transition hover:bg-sky-300"
+                >
+                  <CalendarDays aria-hidden="true" className="size-5" />
+                  Reservar en línea
+                </Link>
                 <a
                   href="#ecosistema"
-                  className="inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl bg-sky-400 px-7 text-base font-bold text-slate-950 shadow-xl shadow-sky-400/20 transition-all hover:-translate-y-0.5 hover:bg-sky-300 active:scale-[0.98]"
+                  className="inline-flex h-14 items-center justify-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.03] px-7 text-base font-semibold text-white transition hover:bg-white/10"
                 >
                   Explorar servicios
                   <ArrowDownRight aria-hidden="true" className="size-5" />
@@ -712,28 +622,25 @@ export default function Home() {
                     Protección Extendida
                   </p>
                 </div>
-                <BlindGuardEmblem className="size-16 shrink-0 sm:size-20" />
+                <BlindGuardEmblem sizes="(min-width: 640px) 80px, 64px" className="size-16 shrink-0 sm:size-20" />
               </div>
 
               <div
                 className="relative mt-8 grid grid-cols-5 gap-2"
                 aria-label="Insignias de rango"
               >
-                {HOME_BLINDGUARD.ranges.map((range) => {
-                  const style =
-                    RANGE_STYLES[
-                      rangeColorKey[range as keyof typeof rangeColorKey]
-                    ];
+                {BLINDGUARD_RANGES.map((range) => {
+                  const style = RANGE_STYLES[range.color];
                   return (
                     <div
-                      key={range}
+                      key={range.key}
                       className={`group grid aspect-[1/1.1] place-items-center overflow-hidden rounded-2xl border bg-[#060E1A] p-1 ${style.border}`}
                     >
                       <RangeInsignia
-                        letter={range}
-                        color={style.icon}
-                        accentColor={range === "S" ? "#fbbf24" : undefined}
-                        className="h-14 w-14 sm:h-16 sm:w-16"
+                        letter={range.key}
+                        alt={`Rango ${range.key}`}
+                        sizes="(min-width: 480px) 64px, (min-width: 360px) 48px, 40px"
+                        className="aspect-square h-auto w-full max-w-16"
                       />
                     </div>
                   );
@@ -762,16 +669,24 @@ export default function Home() {
                   nuestros servicios? Estamos para ayudarte.
                 </p>
 
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex h-14 items-center justify-center gap-3 rounded-2xl bg-sky-400 px-7 font-bold text-slate-950 transition hover:bg-sky-300"
-                >
-                  <MessageCircle aria-hidden="true" className="size-5" />{" "}
-                  Escríbenos por WhatsApp{" "}
-                  <ArrowRight aria-hidden="true" className="size-4" />
-                </a>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Link
+                    href="/agendar-cita"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-sky-400 px-4 py-2 text-center font-bold text-slate-950 transition hover:bg-sky-300"
+                  >
+                    <CalendarDays aria-hidden="true" className="size-5 shrink-0" />
+                    Reservar en línea
+                  </Link>
+                  <a
+                    href={whatsappLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-2 text-center font-semibold text-white transition hover:bg-white/10"
+                  >
+                    <MessageCircle aria-hidden="true" className="size-5 shrink-0 text-sky-400" />
+                    Escríbenos por WhatsApp
+                  </a>
+                </div>
                 <p className="mt-4 text-sm font-mono text-slate-400">
                   {SITE.phone}
                 </p>

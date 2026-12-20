@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Check, ClipboardCheck, Cpu, ShieldCheck, Wrench } from "lucide-react";
 import { SITE, whatsappLink } from "@/config/site";
 import NavbarMectec from "@/components/mectec/navbarmectec";
@@ -74,12 +75,17 @@ export default function Home() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col flex-wrap gap-4 sm:flex-row">
+              <Link
+                href="/agendar-cita"
+                className="inline-flex min-h-12 items-center justify-center rounded bg-accent px-6 py-3 text-center font-semibold text-accent-foreground transition-colors hover:bg-accent/90">
+                Reservar en línea
+              </Link>
               <a
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3 bg-accent text-accent-foreground font-semibold rounded hover:bg-accent/90 transition-colors text-center">
+                className="inline-flex min-h-12 items-center justify-center rounded border-2 border-foreground/20 px-6 py-3 text-center font-semibold text-foreground transition-colors hover:border-foreground/50">
                 Agendar por WhatsApp
               </a>
               <a

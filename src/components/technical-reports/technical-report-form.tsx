@@ -664,16 +664,16 @@ export default function ReportForm({ authorId, technicians, initialNumbers, publ
           </div>
         </div>
 
-        <div className="grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
-          <nav aria-label="Secciones del informe" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-2 sm:p-3 lg:self-start">
-            <div className="grid grid-cols-3 gap-2 lg:flex lg:flex-col">
+        <div className="grid min-w-0 gap-4 sm:gap-6 xl:grid-cols-[230px_minmax(0,1fr)]">
+          <nav aria-label="Secciones del informe" className="min-w-0 rounded-2xl border border-slate-200 bg-white p-2 sm:p-3 xl:self-start">
+            <div className="grid grid-cols-3 gap-2 xl:flex xl:flex-col">
               {steps.map((step, index) => {
                 const Icon = step.icon;
                 return (
                   <button key={step.label} type="button" aria-current={currentStep === index ? "step" : undefined} onClick={() => {
                     if (index === steps.length - 1) validateReport();
                     setCurrentStep(index);
-                  }} className={cn("flex min-h-12 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center text-[11px] font-semibold leading-tight transition sm:text-xs lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:py-3 lg:text-sm lg:text-left", currentStep === index ? "bg-blue-700 text-white shadow-lg shadow-blue-700/20" : "text-slate-500 hover:bg-slate-50 hover:text-slate-950")}>
+                  }} className={cn("flex min-h-12 w-full min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center text-[11px] font-semibold leading-tight transition sm:text-xs xl:min-h-11 xl:flex-row xl:justify-start xl:gap-3 xl:px-3 xl:py-3 xl:text-sm xl:text-left", currentStep === index ? "bg-blue-700 text-white shadow-lg shadow-blue-700/20" : "text-slate-500 hover:bg-slate-50 hover:text-slate-950")}>
                     <span className={cn("grid size-7 shrink-0 place-items-center rounded-lg", currentStep === index ? "bg-white/15" : "bg-slate-100")}><Icon className="size-4" /></span>
                     <span className="max-w-full truncate">{step.label}</span>
                   </button>

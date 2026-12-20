@@ -50,7 +50,7 @@ export async function GET(request: Request) {
     const report: ReportPdfData = { reportNumber: r.report_number, workOrder: r.work_order, requestDate: r.request_date, serviceDate: r.service_date, servicePlace: r.service_place, serviceDescription: r.service_description, mileage: r.mileage, technician: r.technician, author: r.author, customer: r.customer, contact: r.contact, entryReason: r.entry_reason, plate: r.plate, brand: r.brand, model: r.model, year: r.model_year, vin: r.vin, symptoms: r.symptoms, systems: r.systems, recommendations: r.recommendations, images, scannerUrl };
     const pdf = await createReportPdf(report);
     const fileName = reportPdfFilename(r.service_date, r.plate);
-    return new Response(new Uint8Array(pdf), { headers: { ...headers, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${fileName}"` } });
+    return new Response(new Blob([new Uint8Array(pdf)]).stream(), { headers: { ...headers, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${fileName}"` } });
   } catch (error) {
     console.error("No se pudo generar el PDF del informe", error);
     return Response.json({ error: "No se pudo generar el PDF. Verifica las fotografías e inténtalo de nuevo." }, { status: 503, headers });

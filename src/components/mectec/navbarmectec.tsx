@@ -4,7 +4,8 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Logo from "@/components/mectec/logo";
-import { SITE, navLinks, whatsappLink } from "@/config/site";
+import { AppointmentMenu } from "@/components/shared/appointment-menu";
+import { SITE, navLinks } from "@/config/site";
 
 export default function NavbarMectec() {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,14 +33,7 @@ export default function NavbarMectec() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex">
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="whitespace-nowrap px-5 py-2 bg-accent text-accent-foreground rounded font-medium text-sm hover:bg-accent/90 transition-colors"
-            >
-              Agendar servicio
-            </a>
+            <AppointmentMenu />
           </div>
 
           {/* Mobile Menu Button */}
@@ -68,14 +62,9 @@ export default function NavbarMectec() {
                   {link.label}
                 </a>
               ))}
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block px-3 py-3 bg-accent text-accent-foreground text-center rounded font-medium hover:bg-accent/90 transition-colors mt-2"
-              >
-                Agendar servicio
-              </a>
+              <div className="px-3 pt-2">
+                <AppointmentMenu />
+              </div>
             </div>
           </div>
         )}
